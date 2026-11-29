@@ -9277,6 +9277,27 @@ Tone: vivid, tactile, calm and ASMR-satisfying, with a dreamlike touch. Nothing 
   url:"https://x.com/yasirahmadnoori/status/2125637448176636321",
   ptype:"原文",
   prompt:"Design a dark-mode project management dashboard called Tessera featuring charcoal surfaces, hairline-bordered cards, hatched-pattern bar charts, a pastel gradient profile banner, crisp Inter typography, and vivid blue, orange, and green status accents."
+},
+// ====== 2026-11-29 自動更新 ======
+{
+  cat:"創意藝術",
+  title:"紙藝鐵道立體模型：Opus 5.5 + three.js 做出的剪紙拼貼鐵軌、隧道與草地",
+  desc:"作者用 Claude Opus 5.5 搭配 three.js 做出一段「紙做的鐵道」場景：米白色的手繪紙片層層拼貼成地形，木紋枕木的鐵軌穿過一座紅棕色紙箱隧道，周圍是剪成方塊的淺綠草地、紙片屋頂與鉛筆線條的道路，鏡頭景深柔和，像在看桌上的紙模型。作者把這套紙藝風格包成公開 skill（npx skills add xikhar/papercraft），並說很高興看到很多人拿它做東西。保留：推文只有一句話加影片，沒交代耗時、迭代輪數與原始指令，prompt 為依畫面重建。",
+  author:"@xikhar (Shikhar)",
+  likes:3856,
+  url:"https://x.com/xikhar/status/2126470165609222301",
+  ptype:"重建",
+  prompt:"先執行 npx skills add xikhar/papercraft 載入紙藝風格 skill。\n用 three.js 做一個可在瀏覽器即時跑的「紙做的鐵道」立體模型場景：\n1. 地面：由大量不規則米白紙片拼貼而成，紙片邊緣微翹、彼此重疊，表面印有淡褐色鉛筆線稿（小房子、樹叢、道路格線），紙張要有纖維紋理與輕微陰影。\n2. 鐵軌：一條斜穿畫面的鐵道，木紋紙枕木加細金屬軌，遠處還有幾條彎曲的支線只用鉛筆線畫出輪廓。\n3. 中央：一座紅棕色瓦楞紙做的拱形隧道口，四周鋪一塊淺綠色剪紙方塊組成的草地，紙片大小不一、有空隙露出底紙。\n4. 點綴：幾個摺紙屋頂（三角形百褶紙片）、小粉紅紙花。\n5. 鏡頭：低角度斜俯視，淺景深（前景與遠景柔焦），溫暖的柔和光，攝影機緩慢平移沿著鐵軌前進。\n6. 全部幾何與貼圖用程式產生，不用外部 3D 模型或圖片；輸出單一 HTML。"
+},
+{
+  cat:"遊戲",
+  title:"手機遊戲《Spanfall》的 3D 角色流水線：Tripo 出模 → Opus 5.5 經 Blender MCP 綁骨動畫 → Unity CLI 進遊戲",
+  desc:"作者分享自己新上架手機遊戲 Spanfall 的 3D 美術與動畫做法：先用 Tripo P2 生成角色模型，再由 Claude Opus 5.5 透過 Blender MCP 處理綁骨與動畫，最後用 Unity CLI 6 匯入遊戲。影片可看到 Unity 裡的角色測試場（金髮槌兵、騎白獅的紫衣法師，可切換攻擊、治療、召喚等動作與慢動作播放），以及實機畫面中英雄迎戰骷髏兵、背後是尖角塔樓的塔防式場景。作者稱這是對遊戲開發「影響最大」的流程。保留：模型本身由 Tripo 生成，Opus 負責的是綁骨、動畫與匯入的主導工作；推文只有一行流程與影片，沒交代耗時與具體指令，prompt 為重建。",
+  author:"@luccacerf (Lucca Cerf)",
+  likes:575,
+  url:"https://x.com/luccacerf/status/2126611425133318509",
+  ptype:"重建",
+  prompt:"你可以透過 Blender MCP 操作 Blender，並用 Unity CLI 6 操作我的 Unity 專案。我會給你一批用 Tripo P2 生成的卡通風角色模型（.glb），請把它們做成手機遊戲可用的角色：\n1. 在 Blender 匯入每個模型，檢查比例與面數（手機目標每角色 1.5 萬面以內），修正法線、合併重複頂點、套上統一的卡通材質。\n2. 自動建立人形骨架並綁定權重；坐騎類（例如獅子）建四足骨架，騎士與坐騎分開綁、再用父子關係掛上。\n3. 為每個角色做這組動畫：idle、走路、攻擊、第二攻擊、受擊、施法／治療、勝利、死亡；動作要有預備與誇張的收尾，適合俯視角的手機畫面。\n4. 匯出 FBX，用 Unity CLI 匯入到 Assets/Characters，建立 Animator Controller 與 prefab。\n5. 在 Unity 建一個測試場景：兩個角色面對面，畫面左側有按鈕可觸發每個動畫、切換慢動作（1/2、1/4、1/10 倍速）與 hit-stop，方便我逐格檢查。\n6. 每一步做完回報結果與截圖，遇到綁骨權重問題先說明再修。"
 }
 ];
 
