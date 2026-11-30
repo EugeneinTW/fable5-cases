@@ -2244,6 +2244,25 @@ Procedure
   url:"https://x.com/BlendiByl/status/2121594536153718972",
   ptype:"重建",
   prompt:"做一款在瀏覽器執行的第一人稱 3D 巫師沙盒遊戲（Three.js + 物理引擎，例如 Rapier），規則：不可使用任何外部 3D 模型或貼圖檔，所有幾何、材質、天空、草地與特效都用程式碼生成。\n1. 場景：開闊的草原丘陵，有隨風擺動的草與花、低多邊形樹木、遠山、體積感的雲與柔和的日光霧氣；散布石造塔樓、半木構小屋、風車與石牆廢墟。\n2. 可破壞：所有建築都由獨立的物理剛體磚塊與木梁組成，全場約 1,800 個碎塊，受到衝擊會崩塌、飛散並彼此碰撞；注意休眠與實例化以維持 60 FPS。\n3. 法術：玩家右手持一根彎曲的木法杖，杖頭懸浮發光水晶；數字鍵 1-7 切換七種法術——火球、冰霜、風壓、藤蔓、爆炸、黑洞（把碎塊吸入再拋出）、龍捲風，各有不同的粒子特效、光源與物理效果。\n4. 介面：左上角一排七個圓形法術圖示，目前選中的會發光並顯示名稱。\n5. 操作：WASD 移動、滑鼠視角、左鍵施法、R 重置場景。\n完成後給我可直接部署的靜態專案與 README。"
+},
+// ====== 2026-11-30 自動更新 ======
+{
+  cat:"遊戲",
+  title:"三天、20 美元訂閱：Fable 5.2 在 Unity 做出「拔光 921,167 根草」的 3D 放置增量遊戲",
+  desc:"作者想做一款「最蠢的增量遊戲」：從 Windows XP 桌布那片山坡開始，拿鑷子一根一根拔草，全場共 921,167 根；賺到錢後依序解鎖剪刀、鐮刀、割草機、無人機群、軌道雷射，最後是黑洞。畫面是第一人稱 3D 草地，有現金、草袋容量、剩餘草數與下一個解鎖目標的介面。由 Claude Code（Fable 5.2）在 Unity 裡建置，只用 20 美元的 Claude 訂閱、花三天。保留：3D 模型不是 Fable 做的，來自 Tripo P2.0；完整過程在作者的 YouTube 影片。",
+  author:"@Stefan_3D_AI (Stefan 3D AI)",
+  likes:152,
+  url:"https://x.com/Stefan_3D_AI/status/2127032329432699066",
+  ptype:"重建",
+  prompt:`你可以操作我的 Unity 專案。幫我做一款第一人稱 3D 放置增量遊戲，主題是「把一整片山坡的草拔光」，越蠢越好，但手感要認真做。
+1. 場景：一片像經典桌布的翠綠山坡與藍天。草用 GPU instancing 畫，總數固定 921,167 根，畫面上方即時顯示剩餘根數與已清除百分比；拔過的地方要留下禿掉的草皮。
+2. 核心循環：對準草按下就拔，草進草袋（有容量上限，例如 400），裝滿後賣掉換現金；每累計清除一定數量給一次獎金。
+3. 工具升級鏈，依序用現金解鎖：鑷子（一次 1 根）→ 剪刀 → 園藝剪 → 鐮刀 → 手推割草機 → 乘坐式割草機 → 無人機群（自動割）→ 軌道雷射 → 黑洞（把剩下的草全吸走，作為結局）。每一階的範圍與每次根數要有明顯的量級跳躍，並各自有 Mk I～III 的小升級。
+4. 介面：左上現金、草袋容量、目前目標（下一個要解鎖的工具與還差多少錢）；左下顯示目前工具與每次根數；拔草時跳出數字、賣草時跳出金額。另外在草裡藏 56 個可收集的小東西。
+5. 手感：每種工具有自己的揮動動畫、音效與草屑粒子；後期工具要有鏡頭震動。
+6. 3D 模型（手、工具、割草機等）我會另外用 Tripo 生成後給你，你負責匯入、設定材質與動畫。
+7. 數值平衡：整個遊戲大約 30～60 分鐘可通關，中途不能出現「只能乾等」的空窗；請先給我一張各階段價格與產出的表，我確認後再實作。
+每完成一個階段就進 Play Mode 自己測一遍、截圖給我看。`
 }
 ];
 
@@ -9298,6 +9317,89 @@ Tone: vivid, tactile, calm and ASMR-satisfying, with a dreamlike touch. Nothing 
   url:"https://x.com/luccacerf/status/2126611425133318509",
   ptype:"重建",
   prompt:"你可以透過 Blender MCP 操作 Blender，並用 Unity CLI 6 操作我的 Unity 專案。我會給你一批用 Tripo P2 生成的卡通風角色模型（.glb），請把它們做成手機遊戲可用的角色：\n1. 在 Blender 匯入每個模型，檢查比例與面數（手機目標每角色 1.5 萬面以內），修正法線、合併重複頂點、套上統一的卡通材質。\n2. 自動建立人形骨架並綁定權重；坐騎類（例如獅子）建四足骨架，騎士與坐騎分開綁、再用父子關係掛上。\n3. 為每個角色做這組動畫：idle、走路、攻擊、第二攻擊、受擊、施法／治療、勝利、死亡；動作要有預備與誇張的收尾，適合俯視角的手機畫面。\n4. 匯出 FBX，用 Unity CLI 匯入到 Assets/Characters，建立 Animator Controller 與 prefab。\n5. 在 Unity 建一個測試場景：兩個角色面對面，畫面左側有按鈕可觸發每個動畫、切換慢動作（1/2、1/4、1/10 倍速）與 hit-stop，方便我逐格檢查。\n6. 每一步做完回報結果與截圖，遇到綁骨權重問題先說明再修。"
+},
+// ====== 2026-11-30 自動更新 ======
+{
+  cat:"創意藝術",
+  title:"老派手繪賽璐珞卡通短片：一份 prompt 讓 Opus 5.5 把故事整部用程式碼畫出來（直式 1080×1920）",
+  desc:"作者公開一整份給 Opus 5.5 的 prompt：輸入一個故事，由模型用 Python 寫 SVG、rsvg-convert 轉點陣、Pillow／NumPy 合成、FFmpeg 編碼，做出像舊卡通膠卷的直式動畫短片，角色、背景連牆上的缺角都用程式碼畫，不用任何圖像或影片生成模型。示範畫面是走廊上一位粉紅膚色、戴眼鏡留鬍子的胖老師，細沾水筆線條加鈷藍陰影；作者強調的細節是角色聽到壞消息時下巴連鬍子一起掉、後面的人默默退一步。保留：作者建議先跑 10 秒測試片段，表情很容易畫歪（得意的笑變成牙齒有問題）；prompt 結尾也要求模型老實交代哪裡做得比預期差。",
+  author:"@wayofzorro (Zorro)",
+  likes:730,
+  url:"https://x.com/wayofzorro/status/2126505611126849543",
+  ptype:"原文",
+  prompt:`I want you to turn my story into a vertical animated short that looks like somebody drew it by hand, inked it on cels and pulled it off an old cartoon reel. Draw the whole thing in code. No image generators, video generators, stock art or photos.
+
+1. Start by asking me four things
+
+- What's the story? I can give you a true event, a legend, a "what if," or just a topic. If I only give you a topic, pitch me five specific story ideas to choose from.
+- How long are we going? Default to 60 to 90 seconds, with the option to make a 10-second test scene.
+- What are we doing for voice? I can upload a voiceover, record a script you write, or go captions only.
+- Am I uploading reference frames or a sound effects pack?
+
+You decide the era, cast, locations and palette based on the story. If I give you references, study them at full size, then zoom in until you can see how the strokes taper, where the shadows break and what happens around the edges of the color.
+
+2. Give me a story people actually want to finish
+
+Open with one short line, in present tense, right in the middle of the worst or strangest thing that happens. Then tell me who this person is, what they wanted, where things went sideways and what the twist changes. Finish with one line that lands.
+
+Keep the sentences short enough to say out loud. Aim for about 3.5 words per second with very little dead air. That gives you roughly 210 words for a minute. For a true story, check every factual claim and flag anything you couldn't confirm.
+
+Give me three title options built around a specific action or outcome. Use formats like "He [did X] for [Y]" or "How [someone] [achieved an outcome]."
+
+3. Make the cast recognizable before anybody says a word
+
+Design an original cast and new sets for every story. Keep the drawing style consistent across videos. Leave characters from existing channels and reference images alone. Historical figures who have died can appear as caricatures. Exclude real living people.
+
+Give every character a silhouette I could pick out from across the room and one feature I'll remember. Maybe one guy is all jaw, another is tall and narrow with a nose that enters the shot before he does, and the shortest one has a single gold tooth. Give them oversized, uneven heads with the smaller features crowded toward the middle. Draw the leads in full detail. Use the same pen with fewer marks for extras.
+
+Show age and weight in the shape of the face. Draw the second chin, the stacked bags under the eyes, the folds running from nose to jowl. Let wrinkles follow the skull. Give the eyes hooded lids, lilac whites and a heavy lash line. Use solid black or pale shapes with barbed edges for facial hair.
+
+Give each lead at least five head drawings covering neutral, blink, anger, smugness or joy, and shock. Add grief or fear when the story calls for it. On shock, open the eyes into big lilac discs with pinprick pupils. On anger, drive the brows down, shrink the pupils and flare the nostrils.
+
+When someone opens their mouth, move the jaw, chin, jowls and beard together. Draw the lip rim, dark interior, tongue and both rows of individual teeth. Show the gums on a big grin and make sure the moustache clears it.
+
+Draw each hand separately, one lit and one shaded. Give the fingers padded joints, knuckle bumps, tiny crease marks and short dark nails that stop at the fingertips. Add a ring if it belongs on that character.
+
+4. Get the ink, color and sets right
+
+- Ink. At 1080 pixels wide, aim for thin dip-pen lines around 3 to 5 px. Let each line swell with pressure, wobble slightly and taper to a point. Use warm sepia-black #170b08 for the main ink and slightly translucent dark red #4d140a for the finest marks. Thick, uniform outlines will make the characters look like stickers.
+- Color. Lock four or five story-specific colors before you start. Pick a cobalt or periwinkle blue, one warm skin color for the cast, a cream or lilac pale, and one or two accents. Hot pink, salmon or orange-red can work for skin. Use flat character fills. Skin gets one darker shade for cast shadows and one lighter shade where bone or flesh catches light.
+- Texture. Work small. Use pores and ticks on skin, bristles for stubble and rows of short dashes on fur, wool and knits. Give patterned clothing actual plaid, florals, brocade scrolls or medallions. Break stone into courses with branching cracks. Give wood plank seams and little grain marks. Skip the long hatch strokes.
+- Sets. Build the location the scene calls for, whether that's a courtroom, a ship or somebody's farm. Split light and shadow into two flat tones with hard diagonal edges. At night, use salmon or pink light against cobalt shadow, with a pale moon and a soft halo. By day, use a pale blue sky, warm lit surfaces and blue-violet shadows. Indoors, let a single window or doorway throw a warm patch across a cool room.
+- Props. If the script mentions a letter, a coin, a meal or an animal, draw it in the same ink and flat color. Give each lamp, coin or blade a single glint. Soften the background behind close-ups.
+
+5. Make every line of the script do something on screen
+
+Break the script into clauses. For each clause, give me the subject, the expression, the body action and the camera move. If you can't picture somebody acting out a line, rewrite it.
+
+Cycle through a close-up, a wide shot, a prop insert and a reaction. Change the framing every shot. Put a second character on screen reacting in at least one out of every four shots. Pull wide enough to see the hands when the hands are doing the acting.
+
+Aim for a picture change every 2.3 seconds, a fresh action about every second and movement in at least 95% of frames. Keep the camera moving with a drift, push-in, orbit or a quick punch-in on a reveal. Connect locations with a 4 to 6 frame zoom-whip or blur-whip. Avoid hard cuts and clamp the camera inside the set.
+
+Snap into a new pose in one frame, overshoot it slightly, then let it settle. Give each emotion its own timing. A calm character breathes and blinks. A smug one lifts his chin, tilts his head and gives a silent chuckle. Shock throws his head back and his hands off whatever he's holding. Anger pushes his head forward, fist up, chest heaving. Grief takes longer. His head lowers first, then his shoulders drop.
+
+Change the face every 0.3 to 0.8 seconds while the character is on screen. Keep something moving behind the lead too. Smoke, water, birds, flags or one person in the crowd is enough.
+
+6. Build it so the drawings hold together in motion
+
+1. Render at 1080 × 1920, 30 fps. Use Python to write SVG, rsvg-convert to rasterize, Pillow and NumPy to composite, and FFmpeg to encode.
+2. Time the voiceover word by word before animating. Use Whisper if available. Otherwise, ask for the transcript and distribute the words across the audio by word length. Tie shots, gestures and captions to those timings. For captions only, allow about 1.1 seconds per chunk.
+3. Write one ink function that takes a list of points and produces a filled, variable-width polygon. Use Catmull-Rom smoothing, pressure changes, tapered ends and a little wobble. Draw every line through that function. Avoid SVG strokes.
+4. Build the reusable drawing tools once: ink, ticks, dash rows, fur, cracks, masonry, scrolls, medallions, fingers, teeth, lidded eyes and a jaw-drop warp. Then build every story from that kit.
+5. Jitter the polygon edges so shapes look hand-cut. Use a fixed random seed and reseed it at the start of every body part, so each part redraws the same way every frame and only what you move actually moves.
+6. Rig each lead like a jointed cut-out: body, each arm, shoulders, one head per expression, hands, plus any extra pose the script needs. Every part gets its own transparent layer and pivot, rendered at 2x on a canvas padded left and right. Extras can be single drawings with a little breathing bob.
+7. Build each set in layers (foreground, mid, back, sky) so the camera gets parallax when it moves.
+8. Every frame, pose the joints, apply the camera and draw each layer to the final size in one transform. Run the old-cartoon finish on the whole frame, then burn the captions on top so the text stays crisp.
+9. Encode one mp4 per shot with libx264 at CRF 17, keep the whips inside the shot files, join them with the concat demuxer and add sound last.
+10. Sound. If I upload a pack, use it. One effect per event: a whoosh on a whip, a sting on a shock, a hit under an impact, a chime on a reveal. Land each one on its impact frame, about 8 every 10 seconds, all under the voice.
+
+GOTCHAS
+
+Thick outlines make it look like stickers. Normal face proportions look generic, so blow up the head and shrink the features. Two characters with the same silhouette will get mixed up. A nail past the fingertip turns a hand into a claw. If the whole drawing shimmers between expressions, a part isn't being reseeded. Never reuse a cast or set from one story in the next one, or the channel starts looking mass produced. Keep captions off faces and hands.
+
+HOW WE START
+
+Ask me the four questions. Then show me the script and three titles, the cast and set sheet with the locked palette, and the shot list with one still per shot. Wait for my yes at every step. Then render it and tell me honestly what came out weaker than planned.`
 }
 ];
 
