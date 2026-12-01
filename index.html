@@ -2263,6 +2263,26 @@ Procedure
 6. 3D 模型（手、工具、割草機等）我會另外用 Tripo 生成後給你，你負責匯入、設定材質與動畫。
 7. 數值平衡：整個遊戲大約 30～60 分鐘可通關，中途不能出現「只能乾等」的空窗；請先給我一張各階段價格與產出的表，我確認後再實作。
 每完成一個階段就進 Play Mode 自己測一遍、截圖給我看。`
+},
+// ====== 2026-12-01 自動更新 ======
+{
+  cat:"創意藝術",
+  title:"three.js 的 Gaussian Splatting 夜間美式餐車：約 198 萬個點、可自由調光",
+  desc:"同一位日本影像創作者繼日式庭園之後的第二個 Gaussian Splatting 展示，也是用 Claude Fable 5.2 做的 three.js 頁面：雨夜裡的霓虹美式 diner 與紅色老爺車，濕地面映著粉紅燈光，共 1,980,218 個 splat（約 198 萬）、資料約 300MB，作者特別點出光源可以自由調整。配樂由 Suno MCP 生成並經 AI Mastering。誠實保留：推文只寫「以 Fable 5.2 製作」，沒交代 splat 資料怎麼取得、也沒附原始指令；附圖帶 VHS 風濾鏡，看不出即時渲染的實際 FPS。",
+  author:"@seiiiiiiiiiiru (SEIIIRU😈AIを使う映像クリエイター)",
+  likes:172,
+  url:"https://x.com/seiiiiiiiiiiru/status/2126963834485436845",
+  ptype:"重建",
+  prompt:`用 three.js 做一個在瀏覽器播放的 Gaussian Splatting 展示頁，單一網頁。
+
+1. 資料：我提供一個雨夜美式餐車（diner）場景的 Gaussian splat 檔（約 198 萬個 splat、約 300MB）。用 three.js 的 splat renderer 載入，顯示載入進度，載完後在角落標出 splat 數量與檔案大小。
+2. 可調光：在場景裡放 2～3 個可移動的點光源（霓虹粉、冷藍、暖黃），讓 splat 依光源重新著色；提供面板調整每盞燈的顏色、強度與位置，也能一鍵切成「霓虹夜」「清晨」「全暗只剩招牌」三種預設。
+3. 氛圍：地面加上濕反射感，整體疊一層可開關的 VHS／底片濾鏡（輕微色偏、掃描線、暗角）。
+4. 鏡頭：自動繞著餐車緩慢環繞並推近招牌，也可以用滑鼠拖曳環視、滾輪縮放；放開後回到自動運鏡。
+5. 效能：依距離與視錐排序、剔除，桌機維持 60 FPS；記憶體不夠時自動降低 splat 數量。
+6. 聲音：留一個背景音樂播放鈕（我會另外放音檔），預設靜音。
+
+先做能載入並自由觀看的版本，再加調光面板與濾鏡。`
 }
 ];
 
@@ -9400,6 +9420,49 @@ Thick outlines make it look like stickers. Normal face proportions look generic,
 HOW WE START
 
 Ask me the four questions. Then show me the script and three titles, the cast and set sheet with the locked palette, and the shot list with one still per shot. Wait for my yes at every step. Then render it and tell me honestly what came out weaker than planned.`
+},
+// ====== 2026-12-01 自動更新 ======
+{
+  cat:"創意藝術",
+  title:"每一格都是程式碼的恐怖短片：雨夜汽車旅館，純 three.js 不靠攝影機或 AI 影片",
+  desc:"作者用 Claude Opus 5.5 搭配 three.js 做出一支恐怖短片，強調「沒有攝影機、沒有 Blender、沒有 AI 影片」，每一格畫面都是程式渲染：雨夜裡的 Pineview Motel，霓虹招牌、一排紅門客房、前景模糊的車身與滂沱雨絲，用景深與燈光堆出氛圍。誠實保留：推文是「留言 ROOM 拿工作流」的導流文，沒公開 prompt、也沒交代剪輯與配音是否另用工具。",
+  author:"@Aygramm_ (Ayomide Adeji)",
+  likes:682,
+  url:"https://x.com/Aygramm_/status/2127077001861406746",
+  ptype:"重建",
+  prompt:`用 three.js 做一支約 30～45 秒的恐怖短片，每一格都由程式即時渲染，不用任何外部影片、照片或 AI 生成素材，最後輸出成 1920×1080、30 fps 的影片。
+
+場景：雨夜郊區的「Pineview Motel」。一棟一層樓的汽車旅館，一排紅色客房門，每扇門上一盞昏黃壁燈；路邊高聳的霓虹招牌（紅字 PINEVIEW MOTEL、底下綠色 VACANCY），後方是黑色松林剪影。
+氛圍：大雨用粒子系統做，有雨絲拉長與地面水花；濕地面反射霓虹；加淺景深、底片顆粒、輕微色偏與暗角。
+
+分鏡（用程式控制攝影機與燈光）：
+1. 開場：從車內視角穿過擋風玻璃看招牌，前景車身失焦。
+2. 緩慢推近客房走廊，壁燈一盞盞閃爍。
+3. 其中一扇門（7 號房）的燈突然熄滅，VACANCY 招牌同時變成 NO VACANCY。
+4. 門縫透出紅光、慢慢打開一條縫，畫面停在門縫。
+5. 突然切黑，只剩雨聲。
+
+技術：用 three.js 的 EffectComposer 做景深、bloom 與顆粒；用時間軸（例如 GSAP 或自己寫的 keyframe）控制鏡頭與燈光；用 CCapture 或 canvas.captureStream 逐格錄製輸出。先給我一個可以在瀏覽器即時播放的版本，確認氣氛後再做錄製。`
+},
+{
+  cat:"工程研究",
+  title:"Opus 5.5 寫出算術幾何論文：帶阿貝爾 CM 的阿貝爾簇，de Rham–Betti 群等於 Mumford–Tate 群",
+  desc:"轉述：論文署名作者 Shawn Krisman（預印本 2611.01273v1，12 頁），推文由 @wilming 轉述。內容攻下 Grothendieck 周期猜想的一個情形：對 Q̄ 上與「CM 域在 Q 上為阿貝爾擴張」的阿貝爾簇乘積同源的阿貝爾簇，證明 André 的 de Rham–Betti 群（有理係數）等於 Mumford–Tate 群，因此每個有理 de Rham–Betti 類都是 Hodge 類，涵蓋所有次數 Fermat 曲線的 Jacobian。轉述者稱論文由 Claude Opus 5.5 完成、頁面標註「Primarily AI-generated text」與「Human understanding: no parts」。誠實保留：附圖只有論文首頁摘要，看不到那兩行 AI 標註；結果尚未見同行審查，Q̄ 係數版本論文自己也說仍未解決。",
+  author:"@wilming (Wilming)",
+  likes:779,
+  url:"https://x.com/wilming/status/2126951874821820515",
+  ptype:"重建",
+  prompt:`你是算術幾何研究者。目標：在 Grothendieck 周期猜想的一個特例上寫出完整證明，產出一篇可投預印本的 LaTeX 論文。
+
+設定：B 為 Q̄ 上的阿貝爾簇，同源於若干具複乘（CM）阿貝爾簇的乘積，且這些 CM 域在 Q 上都是阿貝爾擴張。
+要證明：André 的 de Rham–Betti 群（有理係數）等於 B 的 Mumford–Tate 群；推論 B 各次冪上每個有理 de Rham–Betti 類都是 Hodge 類（因而是 motivated 的），並說明可套用到所有次數 Fermat 曲線的 Jacobian。
+
+建議路線：
+1. 利用 H¹ 上 de Rham–Betti 實現的完全忠實性（Bost–Charles、Kreutz–Shen–Vial），套到「單一阿貝爾 CM 域的所有 CM 型所對應的阿貝爾簇乘積」上。
+2. 結合 Galois 穩定性與一個初等引理：有限阿貝爾群 G 與二階元素 c，Q[G] 中 c 作用為 −1 的部分，每個單純直和項都含係數在 {0, ±1} 的向量。
+3. 用周期的語言重述：若 CM 周期的單項式落在 Q̄^×(2πi)^k，且其所有 Galois 共軛也是，則該關係由 Hodge 類誘導。
+
+要求：每一步都給嚴格證明並引用既有結果的精確敘述；明確標出哪些情形（例如 Q̄ 係數版本）仍未解決；最後附上一份給非專家的兩段摘要。`
 }
 ];
 
