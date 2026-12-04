@@ -2288,10 +2288,10 @@ Procedure
 {
   cat:"創意藝術",
   title:"Fable 5.2 用 Python 腳本在 Unreal Engine 5.8 重建《銀翼殺手》雨夜街景：RTX 4090 即時跑",
-  desc:"重現電影中 J.F. Sebastian 公寓外的街道，作者稱是上週的小型副業專案，在 RTX 4090 上以 Unreal Engine 5.8 即時執行。分工：Fable 5.2 透過 Unreal 內的 Python 腳本負責關卡設計、燈光、材質、攝影機與環境特效，並寫出完整的雨水系統（路面與物件上的水花、車窗與車身上的雨滴與水痕、被風吹動的雜物）；Blender MCP 建模、Tripo3D 生成道具、Seedream 出參考圖、Suno 做配樂與音效。創作者本人只負責美術指導：拿生成結果對照原片截圖、給修改意見。保留：這是轉述文（@hakimieiqbal 只寫「the creator」，沒點名原作者，搜尋也找不到原帖）；@rewind02 同日也發了同一案例的九步驟工作流整理，另提到 Fable 用螢幕操控調整腳本碰不到的煙霧設定，本站未重複收錄；重現的是既有電影場景，屬致敬性質。",
-  author:"@hakimieiqbal (Hakimi Eiqbal)（轉述，原作者未具名）",
-  likes:1869,
-  url:"https://x.com/hakimieiqbal/status/2127692460398727294",
+  desc:"重現電影中 J.F. Sebastian 公寓外的街道，作者稱是上週的小型副業專案，在 RTX 4090 上以 Unreal Engine 5.8 即時執行。分工：Fable 5.2 透過 Unreal 內的 Python 腳本負責關卡設計、燈光、材質、攝影機與環境特效，並寫出完整的雨水系統（路面與物件上的水花、車窗與車身上的雨滴與水痕、被風吹動的雜物）；Blender MCP 建模、Tripo3D 生成道具、Seedream 出參考圖、Suno 做配樂與音效。創作者本人只負責美術指導：拿生成結果對照原片截圖、給修改意見。保留：原作者 @echtzeittokyo 本人的拆解文寫的是「Fable 5.2 / Opus 5.5」，兩個 Claude 模型的分工沒細說，上述 Fable 5.2 負責腳本的說法來自轉述；作者另說這是花 5 天的副業專案。（2026-12-04 由轉述版 @hakimieiqbal 替換成原作者版）；@rewind02 同日也發了同一案例的九步驟工作流整理，另提到 Fable 用螢幕操控調整腳本碰不到的煙霧設定，本站未重複收錄；重現的是既有電影場景，屬致敬性質。",
+  author:"@echtzeittokyo (エヒトツァイト)",
+  likes:2000,
+  url:"https://x.com/echtzeittokyo/status/2127813220690010219",
   ptype:"重建",
   prompt:`你在 Claude Code 裡，透過 Unreal Engine 5.8 官方 MCP 與 Python 腳本操作執行中的編輯器，另外接了 Blender MCP。目標：重建一條雨夜、霓虹、煙霧瀰漫的復古未來城市街道（參考資料夾 refs/ 裡的電影截圖），能在 RTX 4090 上即時跑。
 
@@ -2322,6 +2322,24 @@ Procedure
 5. 畫面：風格化卡通光照、柔和陰影、遠景大氣霧，讓對面地表帶藍色空氣感。
 6. 效能：地形分塊、依距離 LOD，桌機維持 60 FPS。
 先做沙漠＋滑板的可玩版本，再加其他生態區與噴射背包。`
+},
+// ====== 2026-12-04 自動更新 ======
+{
+  cat:"工程研究",
+  title:"Fable 5.1 搭的 BTC 二項樹量化交易系統：Polymarket 短線漲跌市場 127 天 +24 萬美元（⚠️ 故事型）",
+  desc:"⚠️ 故事型，無法驗證。轉述帳號稱某交易員用 Claude Fable 5.1 搭了一套 Quant Binomial 交易系統，專打 Polymarket 上 BTC／ETH／SOL／XRP 的 5 分鐘漲跌市場：把結算前剩餘時間切成多步，用二項樹 Sₙ = S₀ × uᵏ × dⁿ⁻ᵏ 鋪出 BTC 可能路徑，再以 P(Up) = Σ C(n,k)pᵏ(1−p)ⁿ⁻ᵏ 算上漲機率，每有新報價就重建樹並調整掛單，宣稱 127 天累計 +241,778 美元、日均 1,904 美元。附影片是一整面終端風儀表板（錢包損益、模型 vs 盤口 vs 群眾的 edge 振盪器、Monte Carlo 出場模擬、決策分數梯、agent log）。保留：轉述文（@PapiSleepy_RF 同一天發了兩則內容幾乎相同的貼文），沒點名原作者，只附 Polymarket 帳號連結；獲利數字無法驗證，儀表板上有「PAPER · SIM」標示，Fable 5.1 實際做了哪些部分也沒交代。",
+  author:"@PapiSleepy_RF (0xSLEEPY)（轉述，原作者未具名）",
+  likes:2626,
+  url:"https://x.com/PapiSleepy_RF/status/2128396306800332924",
+  ptype:"重建",
+  prompt:`用 Python 做一個 Polymarket 加密貨幣 5 分鐘「漲／跌」市場的量化交易系統（先跑模擬盤，不要接真錢），外加一個網頁儀表板。
+
+1. 資料：串接 Binance 與 Chainlink 的 BTC／ETH／SOL／XRP 即時報價，以及 Polymarket 對應市場的訂單簿。
+2. 模型：每個市場把結算前剩餘時間切成 n 步，以最近報價估計上漲因子 u、下跌因子 d 與單步上漲機率 p，用二項樹 Sₙ = S₀·uᵏ·dⁿ⁻ᵏ 計算各終點價位，再以 P(Up) = Σ C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ（只加總收在參考價上方的路徑）得出公平機率。每有新報價就重建樹。
+3. 進場規則：公平價 ≥ 賣價 + 2.5¢ 才下單；部位用 1/4 Kelly，單筆上限為資金 2%；價差 ≥ 3¢ 或深度不足時否決。
+4. 出場：用 Monte Carlo 模擬三種出場條件（停利、停損、到期），依期望值決定是否提前出場。
+5. 儀表板（終端機風格、深色）：錢包損益、模型 vs 盤口 vs 群眾的 edge 振盪器、決策分數梯（每個市場的分數與 SKIP／ENTER）、Monte Carlo 路徑圖、K 線與成交紀錄、agent log。
+6. 回測：用歷史資料跑 30 天，報告勝率、平均 edge、最大回撤，並扣除手續費與滑價。`
 }
 ];
 
@@ -6485,6 +6503,24 @@ state 帶入：使用者目前輸入的文字、工具清單與各自的參數�
   url:"https://x.com/treg_ai/status/2128097126182010957",
   ptype:"重建",
   prompt:`用 TypeSafe Jev（model jev-latest）做一個開源的全球在地商家資料 API（local-business-api）的驗證與分類層。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API。流程：1) 從地圖平台、商家官網、社群帳號、評論網站與 Google／Meta 廣告庫抓取資料，state 放商家名稱、候選地址、候選電話、網站內容摘要、社群帳號清單、評論樣本與廣告素材；2) Choice「這個商家的類別」：水電／裝修／餐飲／健身／醫療美容／零售／專業服務／其他；3) Noul「官網上的電話與地圖登記的電話是否為同一家店」；4) Choice「哪一個社群帳號才是這家店的官方帳號」：選項由抓到的候選帳號產生，另加「都不是」；5) Noul「這家店目前是否仍在營業」（依評論日期、官網與地圖狀態判斷）；6) Score「評論整體口碑」：1～5 級；7) Noul「這家店目前有在投放 Google 或 Meta 廣告」。同一份 state 一次問完所有題目（state 只計費一次），再用程式組合成乾淨的商家檔案。信心值低於 0.6 的欄位標記為「未驗證」，或交給大模型重新搜尋後再判。API 提供 /search（依地區＋類別搜尋）與 /research（單一商家深度研究）兩個端點，回傳 Jev 的答案與信心值，並記錄每家商家的請求數與成本。`
+},
+// ====== 2026-12-04 自動更新 ======
+{
+  cat:"工程研究",
+  title:"Pydantic AI 的極速瀏覽器操作：Jev 負責點擊、Haiku 負責規劃，幾秒走完電商結帳流程",
+  desc:"Pydantic 創辦人 Samuel Colvin 示範正在替 Pydantic AI（之後也會進 pax）加入的瀏覽器操作能力：由 TypeSafe Jev 驅動瀏覽器的每一步動作（點哪個按鈕、填哪個欄位），Claude Haiku 負責規劃與掌控較高層的任務。影片中的任務是在 saucedemo.com 這個練習網站登入、把兩樣商品加進購物車、以指定姓名與郵遞區號結帳、讀出訂單總額並回報確認訊息，從終端機一行指令啟動。保留：這是 Pydantic 自家框架的功能預告，不是第三方實測；推文沒給耗時、成本或成功率數字，也沒附程式碼。",
+  author:"@samuelcolvin (Samuel Colvin)",
+  likes:162,
+  url:"https://x.com/samuelcolvin/status/2128131567008846270",
+  ptype:"重建",
+  prompt:`用 TypeSafe Jev（model jev-latest）當瀏覽器操作 agent 的動作層，Claude Haiku 當規劃層，做一個可從命令列執行的極速瀏覽器 agent。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API。
+
+1. 架構：Playwright 開瀏覽器；Haiku 讀使用者任務，拆成子目標清單（例如「登入」「加入商品 A」「加入商品 B」「結帳」「讀出總額」），並在每個子目標完成或卡住時重新規劃。
+2. 每一步的 state：目前子目標、頁面網址、可互動元素清單（編號、角色、文字、是否可見）、上一步動作與結果。
+3. Jev 題目：Choice「下一步要操作哪個元素」，選項是可互動元素的編號，另加「子目標已完成」「找不到，需要重新規劃」；Choice「動作類型」：點擊／輸入／選擇／捲動；Noul「這一步需要輸入文字嗎」，需要時由程式從任務參數取值。
+4. 信心值門檻：低於 0.6 時把這一步交給 Haiku 直接判斷，並記錄下來當作改進資料。
+5. 輸出：終端機即時顯示每一步的動作、Jev 信心值與耗時，畫面上用假游標顯示點擊位置；結束時回報任務結果（例如訂單總額與確認訊息）、總步數、總耗時與 Jev／Haiku 各自的呼叫次數與成本。
+6. 用 saucedemo.com 跑一次完整結帳流程當示範。`
 }
 ];
 
