@@ -2340,6 +2340,27 @@ Procedure
 4. 出場：用 Monte Carlo 模擬三種出場條件（停利、停損、到期），依期望值決定是否提前出場。
 5. 儀表板（終端機風格、深色）：錢包損益、模型 vs 盤口 vs 群眾的 edge 振盪器、決策分數梯（每個市場的分數與 SKIP／ENTER）、Monte Carlo 路徑圖、K 線與成交紀錄、agent log。
 6. 回測：用歷史資料跑 30 天，報告勝率、平均 edge、最大回撤，並扣除手續費與滑價。`
+},
+// ====== 2026-12-08 自動更新 ======
+{
+  cat:"創意藝術",
+  title:"Fable 5.2 在 Blender 搭出《環太平洋》式巨獸大戰，再交給 Higgsfield 算成 45 秒寫實影片：總成本 2.25 美元",
+  desc:"作者請 Fable 5.2 在 Blender 裡建一場受《環太平洋》啟發的 3D 巨獸對決（附圖下半是 Blender 白模 previz：杜拜天際線、巨鷹與怪獸；上半是成片），再用 Higgsfield HappyWan 把 previz 動畫算成寫實影片，45 秒共花 2.25 美元，約每秒 5 美分。保留：寫實質感與光影由 Higgsfield 影片模型生成，Fable 負責場景搭建、怪獸擺位、運鏡與 previz 動畫；推文沒公開 prompt 與 Blender 檔。",
+  author:"@mattshumer_ (Matt Shumer)",
+  likes:2390,
+  url:"https://x.com/mattshumer_/status/2129971500069376493",
+  ptype:"重建",
+  prompt:"你透過 Blender MCP（或 Blender Python 腳本）操作 Blender。目標：做一段 45 秒、受《環太平洋》啟發的巨獸大戰 previz，之後要交給 Higgsfield HappyWan 做影片轉繪。\n\n1. 場景：黃昏的杜拜天際線（哈里發塔等地標用簡化方塊建築即可），沙漠、一條延伸到遠方的高架公路，太陽壓低在地平線附近，打出長影子與薄霧。\n2. 角色：兩到三隻巨獸（一隻展翼巨鷹、一隻直立的爬蟲型怪獸、一隻甲殼型怪獸），用簡單的 low-poly 代理模型，比例要比大樓還大。\n3. 動作：寫出 5～6 個鏡頭的分鏡（遠景建立、巨鷹俯衝、怪獸撞穿大樓、近身纏鬥、拉遠收尾），每個鏡頭 6～10 秒，做出關鍵影格動畫與攝影機運動（鏡頭焦段、推軌、手持晃動）。\n4. 每個鏡頭各輸出一支低解析度 previz 影片與一張關鍵影格，畫面左下角標鏡頭編號與焦段。\n5. 給我每個鏡頭配一段給 Higgsfield HappyWan 的轉繪提示詞（寫實電影感、黃金時段光線、沙塵、動態模糊），並說明哪些鏡頭最容易在轉繪時崩掉。\n\n所有操作用腳本完成、存檔可重跑。"
+},
+{
+  cat:"工程研究",
+  title:"Fable 5.2 把專業拓撲「包」到 Tripo 高模上：Unreal／MetaHuman 遊戲角色網格流程",
+  desc:"Unreal 與 MetaHuman 老手 Matt Workman 的實測：Tripo H3.5 從 2D 概念圖生出 1000 萬面的高模，他匯入一個 Paragon 角色，由 Fable 5.2 把專業的拓撲 wrap 到 Tripo 模型上（會有些差異），接著高模烘焙到低模、做自訂物理頭髮，得到接近專業水準的遊戲角色網格（附圖為展開的 UV）。保留：高模由 Tripo 生成，Fable 負責的是拓撲轉移、烘焙與資產流程；作者沒公開 prompt，影片以分頁簡報逐步展示流程。",
+  author:"@mattworkman (Matt Workman)",
+  likes:152,
+  url:"https://x.com/mattworkman/status/2130059355101790271",
+  ptype:"重建",
+  prompt:"你透過 Blender MCP 與 Unreal Engine 的 Python 腳本工作。輸入：tripo/hero_highpoly.fbx（Tripo H3.5 從概念圖生成、約 1000 萬面的高模）與 ref/paragon_hero.fbx（一個拓撲乾淨、已綁骨的 Paragon 角色）。目標：產出可進遊戲的角色網格。\n\n1. 對齊：把 Paragon 角色縮放、擺姿勢到與 Tripo 高模大致重合（T-pose 對 T-pose），列出比例差異最大的部位。\n2. Wrap：用 Paragon 的拓撲當基底網格，以 shrinkwrap／投影方式包到 Tripo 高模表面，保留臉部與關節的環狀邊流；盔甲、披風等 Paragon 沒有的部位另外重拓撲，並回報哪些地方 wrap 失敗。\n3. UV：沿用 Paragon 的 UV 佈局，新增部位展開後排進同一張 UDIM，輸出 UV 截圖。\n4. 烘焙：從高模烘焙法線、AO、曲率到低模，輸出 4K 貼圖並檢查接縫。\n5. 頭髮：依概念圖做一組帶物理的髮片資產（Groom 或髮片 + 物理資產）。\n6. 匯入 Unreal，套用骨架，做一段走路與轉身測試動畫，截圖給我檢查變形。\n\n每一步都寫成可重跑的腳本，最後列出還需要人工修的地方。"
 }
 ];
 
