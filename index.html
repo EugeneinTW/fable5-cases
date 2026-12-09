@@ -6562,6 +6562,24 @@ state 帶入：使用者目前輸入的文字、工具清單與各自的參數�
    - Choice「這支影片爆紅的主要原因」：教學示範／前後對比／幽默／爭議話題／音樂或趨勢／其他。
 4. 信心值低於 0.6 的影片標記「待人工確認」，或交給大模型看字幕後再判。
 5. 輸出：保留清單依「觀看數 ÷ 帳號觀看中位數」排序，顯示帳號、粉絲、觀看、倍數與爆紅原因，並列出總呼叫次數與總花費。`
+},
+// ====== 2026-12-09 自動更新 ======
+{
+  cat:"工程研究",
+  title:"兩萬多名 LinkedIn 人脈一次打分：Jev 判 ICP 契合度與關係強度，總花費 2.38 美元",
+  desc:"作者拿自己的 LinkedIn 資料匯出檔，先把每個人的資料補齊（enrichment），再用 TypeSafe Jev 對每個人打兩個分數：是否符合理想客戶輪廓（ICP fit）與彼此的關係強度；超過 2 萬名追蹤者全部跑完只花 2.38 美元。評分標準用一個像 Tinder 的左右滑介面來校準（滑幾個人，定出評分卡）。這個專案贏得 Deepline 的 GTM Engineering 分享會首獎。誠實保留：附圖是活動現場照，沒有介面截圖或 repo；作者說有人有興趣才會出示範影片。",
+  author:"@SolomonKahn (Solomon Kahn)",
+  likes:195,
+  url:"https://x.com/SolomonKahn/status/2129969752546120057",
+  ptype:"重建",
+  prompt:`用 TypeSafe Jev（model jev-latest）做一個 LinkedIn 人脈評分工具。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API，key 放環境變數 TYPESAFE_API_KEY。
+1. 輸入：LinkedIn 官方資料匯出（Connections.csv、追蹤者清單、訊息紀錄），先用公開資料補齊每個人的職稱、公司、產業、公司規模。
+2. 每個人問 Jev 兩題：
+   - ICP fit（Score，1–5）：依我寫的理想客戶輪廓（產業、職級、公司規模、是否有決策權）判斷契合度，state 放補齊後的個人與公司資料。
+   - Relationship strength（Score，1–5）：依互動紀錄判斷關係強度（有沒有私訊往來、多久以前、誰先聯絡、是否同事或同校），state 放互動摘要。
+3. 校準介面：做一個像 Tinder 的卡片頁，我左右滑 30–50 人當作標準答案，用它調整兩題的評分說明，並顯示 Jev 與我的一致率。
+4. 信心值低於 0.6 的結果標成「待人工確認」。
+5. 輸出：可排序的表格（ICP × 關係強度四象限），並記錄總筆數、總耗時與總成本。`
 }
 ];
 
@@ -9667,6 +9685,71 @@ Ask me the four questions. Then show me the script and three titles, the cast an
 4. 右側：五位魔女的縱向頭像卡列（羅馬數字編號、屬性小圖示），目前角色加金框高亮，上方標 Q、下方標 E。
 5. 左上：月亮徽章＋「魔女選定」標題與副標；左下：「この魔女と契約する［Enter］」主按鈕與操作提示（Q/E 切換、Enter 契約、Esc 返回）；右下放模型與動作的 credit。
 6. 操作：Q/E 或點擊頭像切換、Enter 播放締結契約的演出（光柱＋畫面閃白）。整體用細金線框、襯線日文字體，質感接近商業手遊。`
+},
+// ====== 2026-12-09 自動更新 ======
+{
+  cat:"工程研究",
+  title:"15 秒健身影片變成逐下評分的教練：Opus 5.5 用 MediaPipe 量槓速、膝角，自己判出是借力推",
+  desc:"作者把 15 秒、640×480 側拍的 3 下槓鈴肩推丟給 Claude Code 裡的 Opus 5.5 要求動作檢查。它自己寫 Python（MediaPipe Pose Landmarker Heavy＋OpenCV／NumPy／FFmpeg），450 格全數追到 33 個身體點與輪廓遮罩，把畫面校正成公分，算出槓鈴行程、即時速度（第 1 下 1.12 m/s、第 3 下 0.89 m/s，掉約 21%），並發現每下推之前膝蓋彎到 128–131°，於是改判為借力推（push press）而不算錯誤，還做了同比例的「標準人形」逐下比對。三下得分 88／86／86，指出下放太快（0.8–1.0 秒）、手肘差一點鎖死。誠實保留：作者自述第一版下背讀數 +38 mm 是誤判（肩胛與背闊肌位移造成），後來才只用背部輪廓重量；單一機位、單一組數據。",
+  author:"@0xJeyx (Jey)",
+  likes:4611,
+  url:"https://x.com/0xJeyx/status/2129996505377300945",
+  ptype:"重建",
+  prompt:`這是一段 15 秒的健身影片（單一機位、側拍、640×480，槓鈴肩推 3 下）。請幫我做完整的動作檢查，自己寫程式跑完並給我成品影片與報告：
+1. 用 Python＋MediaPipe Pose Landmarker（Heavy）逐格追蹤 33 個身體點與人體輪廓遮罩，回報追蹤成功的格數。
+2. 用已知尺寸（例如槓片直徑）把畫面校正成公分，算出每一下的槓鈴行程（cm）、即時速度（m/s）、峰值速度與整組的速度衰減百分比。
+3. 量每一下的關節角度：膝、髖、肘、軀幹前傾；如果推之前膝蓋明顯彎曲，判斷這是借力推還是嚴格肩推，依動作類型評分，不要把刻意的腿部驅動算成錯誤。
+4. 依同樣身材比例做一個標準動作的「幽靈」人形，疊在畫面上逐下比對。
+5. 每一下給 0–100 分，列出優點與扣分點（下放時間、手肘是否鎖死、下背是否過度反弓、槓鈴是否停在足中上方），每條都要附數字。
+6. 用 OpenCV＋FFmpeg 輸出疊加骨架、速度與分數 HUD 的影片。
+7. 若某個讀數看起來異常（例如下背反弓數值過大），先檢查是不是量測方法造成的誤差，說明你怎麼修正。`
+},
+{
+  cat:"遊戲",
+  title:"一張手繪變 4.5 公尺森林巨人 Boss：Tripo 出模，Opus 5.5 在 Blender 合併、綁骨、寫動作",
+  desc:"作者替自己的類薩爾達遊戲做 Boss：先畫正、側、背三視圖，用 Tripo 轉成 3D 模型，再透過 Claude Code 讓 Opus 5.5 操作 Blender——把 Tripo 吐出的 859 個散件合成一個身體、量測模型擺骨架（20 根骨頭），並用程式寫出地面重擊、手臂橫掃、待機三組動作，每一步都要它回報數字（哪裡拉伸、腳有沒有貼地）。附圖是 Claude 實際寫的腳本摘要卡。誠實保留：3D 模型本體由 Tripo 生成，Opus 負責清理、綁骨與動畫；完整 prompt 作者放在留言與文章，推文本身未附。",
+  author:"@0xKense1 (Kensei)",
+  likes:828,
+  url:"https://x.com/0xKense1/status/2129946540277928051",
+  ptype:"重建",
+  prompt:`我在 Blender 裡匯入了一個 Tripo 從三視圖生成的森林巨人模型（目標身高 4.5 公尺，要當遊戲 Boss）。請透過 Blender 的 Python 直接操作：
+1. 清理：把所有鬆散的零件合併成單一網格，移除重複頂點與內部碎片，縮放到 4.5 m、腳底對齊地面、正面朝 -Y。回報合併前後的零件數與面數。
+2. 綁骨：量測模型（頭、肩、肘、手、髖、膝、腳踝的位置）後自動擺放骨架，脊椎能前彎、雙臂能大幅擺動；自動權重後檢查哪些地方拉伸變形並修正。
+3. 動作（全部用程式寫關鍵影格，不手動 K）：idle（呼吸起伏與輕微搖晃）、ground slam（雙臂舉高約 0.8 秒蓄力、後仰、重砸地面，腳不能滑）、arm sweep（約 0.5 秒蓄力、扭身 70° 橫掃）。
+4. 每做完一步都回報數字：關節數、各動作長度、最大拉伸處、腳在每格是否貼地。
+5. 最後匯出可放進遊戲引擎的 glTF，附一張動作與腳本摘要卡。`
+},
+{
+  cat:"工程研究",
+  title:"接上家裡真實設備的 3D Mac App：Opus 5.5 逆向燈光與冷氣 App，在 Three.js 屋子裡一鍵控制",
+  desc:"Meng To 用 Claude Code Desktop 的 Opus 5.5，搭配逆向工程 skill（REA）與 API 市集 Monid，做出一個 3D 房屋模型的 Mac App，直接控制家裡的 HomePod、電視、空氣品質偵測器、冷氣和燈：先逆向燈光與冷氣的官方 App，再用自然語言要它找新加坡天氣 API 顯示在客廳電視、把戶外空品顯示在空品偵測器上、牆上旋鈕顯示室外溫度並在調低時開冷氣、每小時刷新且 key 放 Keychain。作者附上 API 成本：天氣每次 5 美分、空品 1 美分。誠實保留：REA 與 Monid 都是作者推廣的工具，示範只在他自己家的設備上。",
+  author:"@MengTo (Meng To)",
+  likes:672,
+  url:"https://x.com/MengTo/status/2129965741890003133",
+  ptype:"原文",
+  prompt:`1. Reverse engineer the lights and AC apps with REA
+2. Connect Monid to Claude Code
+3. "Find a weather API on Monid for Singapore and put it on my living-room TV."
+4. "Now show my city's outdoor air on the air monitor."
+5. "Make the wall dial show the outside temperature and cool the room when I turn it down."
+6. "Refresh it every hour and keep my key in the Keychain."`
+},
+{
+  cat:"遊戲",
+  title:"霓虹夜城回合制戰術遊戲：先用 Blender Cycles 算出目標畫面，再讓 Opus 5.5 把自製引擎調到一樣",
+  desc:"作者用 Opus 5.5＋Blender MCP＋自製引擎做回合制戰術遊戲〈the backwave〉，俯瞰的雨夜霓虹城市。流程：Opus 先整理美術方向、在 Blender 蓋場景給人審，Substance 上材質，Cycles 離線算一張核可畫面當目標，再由 Opus 在自製引擎用即時光照去「對齊這張圖」，加後製、遮蔽、水面、雨與粒子；招牌海報用 Codex 生圖。另做了除錯 App：暫停可存最後 30 秒、在世界上點擊留註記並把 comment id 給 Claude 重播那一格，以及讓多個 Claude session、Blender 與引擎建置並行不當機的佇列。重點心得：「對齊這張圖」比「弄好看一點」有效。誠實保留：材質與招牌圖不是 Opus 生成；遊戲仍在開發中。",
+  author:"@rewind02 (rewind)",
+  likes:581,
+  url:"https://x.com/rewind02/status/2129968541616980022",
+  ptype:"重建",
+  prompt:`我們在做一款俯瞰視角的回合制戰術遊戲，這次要做「雨夜霓虹城市」這一關。請照下面流程做，每一步做完給我看再往下：
+1. 美術方向：先寫一份氣氛說明（時間、天氣、主色與點綴色、光源種類、參考作品），盡量具體。
+2. 透過 Blender MCP 蓋場景：街區、建築、招牌、車輛與道具，俯瞰角度構圖，我審過再進遊戲。
+3. 用 Cycles 離線算一張核可的目標畫面（同一個鏡頭角度）。
+4. 在我們的自製引擎裡，用即時光照去對齊這張 Cycles 畫面：逐區比較亮度、色溫與陰影，調整燈光與材質到接近為止，不要憑感覺「弄好看」。
+5. 加後製與效果：環境遮蔽、濕地面與水面反射、下雨、霧、霓虹發光、粒子。
+6. 遊戲 UI：回合提示、單位狀態列、射擊瞄準視窗與命中率。
+7. 做一個除錯工具：按鍵暫停並保存最後 30 秒；可以在世界上點擊留註記，產生 comment id，之後把 id 給你就能看到那一格並重播。`
 }
 ];
 
