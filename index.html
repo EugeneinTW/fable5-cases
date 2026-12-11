@@ -2361,6 +2361,51 @@ Procedure
   url:"https://x.com/mattworkman/status/2130059355101790271",
   ptype:"重建",
   prompt:"你透過 Blender MCP 與 Unreal Engine 的 Python 腳本工作。輸入：tripo/hero_highpoly.fbx（Tripo H3.5 從概念圖生成、約 1000 萬面的高模）與 ref/paragon_hero.fbx（一個拓撲乾淨、已綁骨的 Paragon 角色）。目標：產出可進遊戲的角色網格。\n\n1. 對齊：把 Paragon 角色縮放、擺姿勢到與 Tripo 高模大致重合（T-pose 對 T-pose），列出比例差異最大的部位。\n2. Wrap：用 Paragon 的拓撲當基底網格，以 shrinkwrap／投影方式包到 Tripo 高模表面，保留臉部與關節的環狀邊流；盔甲、披風等 Paragon 沒有的部位另外重拓撲，並回報哪些地方 wrap 失敗。\n3. UV：沿用 Paragon 的 UV 佈局，新增部位展開後排進同一張 UDIM，輸出 UV 截圖。\n4. 烘焙：從高模烘焙法線、AO、曲率到低模，輸出 4K 貼圖並檢查接縫。\n5. 頭髮：依概念圖做一組帶物理的髮片資產（Groom 或髮片 + 物理資產）。\n6. 匯入 Unreal，套用骨架，做一段走路與轉身測試動畫，截圖給我檢查變形。\n\n每一步都寫成可重跑的腳本，最後列出還需要人工修的地方。"
+},
+// ====== 2026-12-11 自動更新 ======
+{
+  cat:"模擬視覺化",
+  title:"Sphere of Fifths：4,096 種和弦與音階排成可點可彈的 3D 球，單一 186 KB HTML",
+  desc:"把五度圈變成 3D 球體：12 個音能組成的 4,096 種和弦／音階各是一個點，點了就能播放。位置全由數學決定（垂直＝音數、繞圈＝調性與顏色、往外＝第五傅立葉係數的調性拉力），沒有手動擺放；可以在球上畫路徑、串和弦、加鼓與貝斯、匯出 MIDI。整包是 186 KB 的單一 HTML，2D canvas 畫圖、Web Audio 合成，沒有外部函式庫。流程：Fable 5.2 max 起草、Claude Code 精修、Codex 審查。誠實保留：本則是轉述帳號 @Arcane_Aii 的介紹，推文沒標原作者；有 Codex 參與審查。",
+  author:"@Arcane_Aii (轉述)",
+  likes:893,
+  url:"https://x.com/Arcane_Aii/status/2130601179361276138",
+  ptype:"重建",
+  prompt:`做一個單一 HTML 檔（不用任何外部函式庫、不用建置步驟、手機也能跑）的音樂理論工具「Sphere of Fifths」：
+1. 列舉 12 個半音的所有子集合（4,096 個），每個子集合是一個和弦或音階，認得出的要標名稱（大三、小三、屬七、大調、小調、五聲、和聲小調…）。
+2. 把它們畫成 3D 球上的點：垂直位置＝音數；繞球的角度與顏色＝該集合的第五傅立葉係數相位（對應五度圈上的調性）；離中心的距離＝第五傅立葉係數的大小（調性拉力）。不准手動擺任何點。
+3. 用 2D canvas 自己做投影與拖曳旋轉；點擊任一點用 Web Audio 合成播放，右側顯示音名、鋼琴鍵盤與五度圈小圖。
+4. 可以在球上依序點選畫出路徑，串成和弦進行播放；可加鼓與貝斯伴奏、調 BPM；可匯出 MIDI。
+5. 左側提供篩選（三和弦、七和弦、音階、對稱集合等）與移調。`
+},
+{
+  cat:"遊戲",
+  title:"xQc 直播 vibe coding 自己的 Roblox 遊戲：Fable 5.2 開 65+ 子代理，花了約 2,000 美元還沒做完",
+  desc:"實況主 xQc 在直播中用 Claude Code（Fable 5.2，開 Fast mode 與加購額度）做自己的 Roblox 遊戲，同一時期的轉述提到他一度開 65 個以上的子代理蓋城市與場景，也試做過植物大戰殭屍玩法的 Roblox 遊戲，做到一半額度用完。畫面是 Roblox Studio 裡已可走動的公園場景與 UI。誠實保留：轉述帳號 @konemuted 剪的直播片段，不是 xQc 本人發文；遊戲尚未完成，2,000 美元是直播畫面上的累計花費，沒有公開 prompt 或成品連結。",
+  author:"@konemuted (轉述 xQc 直播)",
+  likes:1988,
+  url:"https://x.com/konemuted/status/2130925887369728459",
+  ptype:"重建",
+  prompt:`我要在 Roblox Studio 做一款開放世界的 Roblox 遊戲，請用 Luau 寫，並用子代理平行分工：
+1. 一組子代理負責地圖：城鎮街道、公園、步道、樹木與建築，每個區域一個子代理，做完回報物件清單與位置。
+2. 一組負責玩法：玩家移動、互動提示、任務系統（找到地點、收集物品），與 UI（血條、任務名稱、小地圖）。
+3. 一組負責多人同步：RemoteEvent、伺服器端驗證、存檔（DataStore）。
+4. 主代理整合所有模組，每完成一個區域就在 Studio 試玩一次，列出 bug 再分派修正。
+先給我分工計畫與預估花費，再開始。`
+},
+{
+  cat:"創意藝術",
+  title:"「ネオン・ハイスコア」：Fable 5.2 在 Claude Code 裡寫詞、分鏡、用 Remotion 組出 2 分鐘 ADV 風片頭",
+  desc:"作者角色「こはる」的 ADV 片頭第 2 作（1 分 57 秒）：放學後的電玩中心、KTV、保齡球、飛鏢，電子流行歌配上漫畫分格與音效字。Fable 5.2（Claude Code）負責作詞、給作曲指示、結構、分鏡、演出與剪輯，把 65 張插圖用程式組成影片，分格、集中線與演出效果都是程式寫的；Claude Code 還在作者的 RTX 4090 上驅動 ComfyUI 與 Remotion。誠實保留：插圖由 GPT-image 生成、歌曲由 YuE2、動態畫面由本機影片模型（ComfyUI）生成，Fable 負責的是統籌、演出程式與剪輯；非營利個人作品。",
+  author:"@yukino_stella (雪乃)",
+  likes:263,
+  url:"https://x.com/yukino_stella/status/2130965593805435209",
+  ptype:"重建",
+  prompt:`做一支約 2 分鐘的 ADV 遊戲風片頭影片，主題「ネオン・ハイスコア」：主角放學後在夜晚街頭的電玩中心、KTV、保齡球、飛鏢接連刷新高分，曲風是合成器＋吉他的電子流行。
+1. 先寫歌詞與給 YuE2 的作曲指示（段落、BPM、曲風），再依歌曲段落寫分鏡表：每個場景用哪幾張插圖、鏡頭運動、字幕。
+2. 依分鏡列出要用 GPT-image 生的插圖（立繪與場景，共約 65 張）與要用本機 ComfyUI 影片模型做成動態的鏡頭，透過本機 ComfyUI API 產生。
+3. 用 Remotion（React）組裝：副歌段改成漫畫分格排版，加集中線、音效字（ドン！等）、閃光與震動，跟節拍對齊。
+4. 片尾加標題卡，輸出 1080p 影片。`
 }
 ];
 
@@ -6580,6 +6625,55 @@ state 帶入：使用者目前輸入的文字、工具清單與各自的參數�
 3. 校準介面：做一個像 Tinder 的卡片頁，我左右滑 30–50 人當作標準答案，用它調整兩題的評分說明，並顯示 Jev 與我的一致率。
 4. 信心值低於 0.6 的結果標成「待人工確認」。
 5. 輸出：可排序的表格（ICP × 關係強度四象限），並記錄總筆數、總耗時與總成本。`
+},
+// ====== 2026-12-11 自動更新 ======
+{
+  cat:"工程研究",
+  title:"給 100+ 個 agent 各一條「For You」動態：Jev 非同步評分貼文，比廣播少 91% 通知、省 33% token",
+  desc:"作者在多代理群組（最多 132 個 agent、8 個模型混用）裡，把共用看板的訊息改成每個 agent 專屬的推薦動態：每則貼文新增或修改時，由 Jev 判斷它和每個 agent 目前任務與檔案的相關度，丟掉雜訊；相關的進個人收件匣，回覆與 @ 標為急件，新生成的 agent 自動補看相關舊文，例行更新批次在任務間隙提醒。在 CPython 矛盾稽核、Git in Python、ProgramBench Lua 三個基準共跑 27 輪，對照「只拉取」與「全廣播」：CPython 同樣滿分但快 27%、token 少 33%、通知少 91%；Lua 刷新兩次最高分（97.3%、96.9%）；Git 通過率 90.7% 對 89.2%。群組從 15 擴到 100 個 agent 時，過濾率自動從約 15% 升到 60% 以上。誠實保留：數字是作者自家實驗；harness repo 仍在開發中，部落格還沒寫。",
+  author:"@IshaanGoyal05 (Ishaan)",
+  likes:6631,
+  url:"https://x.com/IshaanGoyal05/status/2130821580427243916",
+  ptype:"重建",
+  prompt:`用 TypeSafe Jev（model jev-latest）替多代理群組做一個「For You」動態路由器。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API，key 放環境變數 TYPESAFE_API_KEY。
+1. 架構：所有 agent 共用一個看板（貼文、回覆、@提及）。每則貼文新增或修改時，非同步對每個 agent 問 Jev 一題。
+2. 題目（Score，1–5）：「這則貼文對這個 agent 目前的工作有多大幫助」，state 放貼文內容、作者、該 agent 的任務描述、最近修改的檔案清單與最近 3 則自己的貼文。
+3. 路由規則：分數 ≥4 放進該 agent 的個人收件匣；回覆與 @ 一律標為急件、立即提醒；分數 ≤2 丟掉；信心值低於 0.6 的當成 3 分放進低優先佇列。
+4. 新 agent 生成時，用同一題對歷史貼文評分，把前 N 則相關舊文當作起始 context。
+5. 例行更新不打斷工作：在 agent 完成一個工具呼叫或任務之間，批次送一則簡短提醒「動態有 X 則新貼文」。
+6. 實驗：同一組基準比較三種模式（只拉取、全廣播、For You 動態），記錄分數、耗時、總 token、通知數、agent 打開動態的比例，以及每個群組大小下的過濾比例。`
+},
+{
+  cat:"工程研究",
+  title:"Free TikTok API：開源免費讓 agent 讀 TikTok，搜尋結果由 Jev 評分排序",
+  desc:"Monid 推出開源、免訂閱的 TikTok API，讓 agent 可以搜尋 TikTok 影片、列出任一帳號最新影片、讀留言與字幕；其中搜尋結果的相關度由 Jev 評分排序。誠實保留：這是 Monid 自家產品發表文，不是第三方實測；推文沒說明 Jev 評分的題目與標準，也沒給成本與速度數字；縮圖是影片牆的品牌動畫。",
+  author:"@MonidHQ (Monid)",
+  likes:3975,
+  url:"https://x.com/MonidHQ/status/2130748731532407075",
+  ptype:"重建",
+  prompt:`用 TypeSafe Jev（model jev-latest）做一個開源的 TikTok 讀取 API，給 agent 當工具用。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API。
+1. 端點：/search?q=（搜尋影片）、/user/:handle/videos（帳號最新影片）、/video/:id/comments（留言）、/video/:id/transcript（字幕）。
+2. 搜尋：先抓回關鍵字的候選影片（50～100 支），state 放影片描述、字幕前 500 字、標籤、帳號名稱、觀看與互動數；對每支問 Jev 一題 Score（1–5）「這支影片和查詢的意圖有多相關」，依分數排序回傳，並附上分數與信心值。
+3. 信心值低於 0.6 的結果放在最後並標記。
+4. 回傳格式統一成 JSON，附上 MCP 工具定義，讓 Claude Code／Codex 可以直接呼叫。
+5. 記錄每次搜尋的 Jev 呼叫數、耗時與成本。`
+},
+{
+  cat:"工程研究",
+  title:"Reviews API：一個 API 抓 25 億則評論，5,133 則只要 0.136 美元，Jev 負責判讀",
+  desc:"Treg 推出開源、0% 加價的 Reviews API，一個介面涵蓋 Amazon、App Store、Yelp、Trustpilot、Reddit、Steam 等 25 億則以上評論，宣稱抓 5,133 則評論只要 0.136 美元，並由 Jev 判讀找出抱怨、缺口與機會，把評論分群直接轉成產品路線圖。誠實保留：這是 Treg 自家產品的發表文（庫內已收過同公司另兩個 Jev 產品），不是第三方實測；推文沒說明 Jev 具體的題目設計；縮圖是品牌片頭（by treg · judged by Jev）。",
+  author:"@treg_ai (Treg)",
+  likes:882,
+  url:"https://x.com/treg_ai/status/2130618868079133161",
+  ptype:"重建",
+  prompt:`用 TypeSafe Jev（model jev-latest）做一個開源的評論分析 API。先執行 npx skills add typesafe-ai/skills --skill typesafe-ai 了解 API。
+1. 資料：指定一個產品，從 Amazon、App Store、Yelp、Trustpilot、Reddit、Steam 抓回所有評論，state 放評論全文、星等、平台、日期。
+2. 每則評論問 Jev 兩題：
+   - Choice「這則評論主要在講什麼」：抱怨（bug／價格／客服／功能缺少／品質）、稱讚、功能請求、與產品無關。
+   - Score（1–5）「這個問題的嚴重程度或需求強度」。
+3. 信心值低於 0.6 的評論交給大模型重判。
+4. 依類別與嚴重度分群，每群挑 3 則代表評論，產出「抱怨 → 缺口 → 機會」清單，並轉成可排序的產品路線圖草稿。
+5. 回報總評論數、總耗時與總成本（每千則評論的費用）。`
 }
 ];
 
@@ -9750,6 +9844,50 @@ Ask me the four questions. Then show me the script and three titles, the cast an
 5. 加後製與效果：環境遮蔽、濕地面與水面反射、下雨、霧、霓虹發光、粒子。
 6. 遊戲 UI：回合提示、單位狀態列、射擊瞄準視窗與命中率。
 7. 做一個除錯工具：按鍵暫停並保存最後 30 秒；可以在世界上點擊留註記，產生 comment id，之後把 id 給你就能看到那一格並重播。`
+},
+// ====== 2026-12-11 自動更新 ======
+{
+  cat:"模擬視覺化",
+  title:"一張 AI 照片變成可逐盞開關燈的雨夜巷弄：Opus 5.5 用 three.js WebGPU 即時重打光",
+  desc:"素材只有 Nano Banana 3 生成的一張雨後巷弄照片，另外每盞燈各請它生一張「只關掉這盞燈」的版本，加上法線與深度圖。Claude Code（Opus 5.5）負責從企劃、實作到輸出影片：把原圖與關燈圖在線性空間相減拆出每盞燈的光層（用 skimage 相位相關對齊、修正每次編輯畫面整體變暗 3～5%），再用 three.js r181 WebGPU 即時重組，可逐盞關燈、調光、用光球重新照亮，還有 8 層景深雨絲、Henyey-Greenstein 逆光雨、霧、路面倒影與監視器模式。全部 k=1 時和原圖逐像素一致。誠實保留：底圖與關燈圖是 Nano Banana 3 生的；遠處白色 LED 路燈怎麼叫它都關不掉，改用腳本壓暗；影片裡的游標軌跡是寫好的腳本。",
+  author:"@KanaWorks_AI (KANA｜東京AI映像)",
+  likes:3607,
+  url:"https://x.com/KanaWorks_AI/status/2130907191117062567",
+  ptype:"重建",
+  prompt:`用 three.js r181（WebGPURenderer + TSL）＋ Vite ＋ TypeScript 做一個「單張照片即時重打光」的展示，影像前處理用 Python（numpy、OpenCV、scikit-image）。
+素材：一張 AI 生成的雨後巷弄照片 P，每盞燈各一張「只關掉這盞燈、其餘不變」的版本，另有法線圖與公尺單位的深度圖。
+1. 拆光層：每張關燈圖先用 skimage.registration.phase_cross_correlation(upsample_factor=50) 對齊（不要用 cv2.phaseCorrelate），在該燈照不到的區域取逐像素比值中位數校正整體亮度，再在線性空間算 P 與關燈圖的差得到光層 L_i，以連通元件能量比清掉點狀雜訊。
+2. 合成：亮度倍率 k_i。變暗時在線性空間 D = max(P + Σ min(k_i−1,0)·L_i, 0)；變亮時才用可逆 Reinhard（K=0.97）轉到 HDR 再加差值。驗證全部 k=1 時與原圖誤差為 0/255。
+3. 光球：由深度還原每個像素的 3D 位置（等效 35mm、相機高 0.86m），漫反射＋GGX（濕路面粗糙度 0.09）＋沿深度圖 18 步的接觸陰影，路面加縱向拉長的倒影。
+4. 雨與霧：8 層不同深度的雨絲（快門 1/50 秒、長 11～19cm、對焦 6m 外越模糊），以各燈位置用 Henyey-Greenstein 相位函數照亮，逆光的雨才發亮；水窪用漣漪扭曲 UV；距離霧＋每盞燈的光暈。
+5. 相機效果：照片模式（散粒雜訊＋讀出雜訊、暗角、閾值 bloom）與監視器模式（640×360、桶形變形、低飽和、掃描線）。
+6. 燈種行為：白熾燈調暗變紅、鈉燈約 3 秒由紅轉橘、日光燈與招牌點亮時閃幾下。
+7. 用固定時間步逐格擷取 30fps 1080p，再用 ffmpeg 合成影片。`
+},
+{
+  cat:"工程研究",
+  title:"不續訂 Samsung Frame 藝術模式：Opus 5.5 自己找到電視、寫腳本上傳 10 幅冬季名畫並設定每日輪播",
+  desc:"作者的 Samsung Frame 藝術訂閱到期，不想付每年 49.9 美元，就在 Copilot CLI 開一個分頁選 Opus 5.5 丟了一句需求，然後回去工作。Opus 5.5 自己在 Wi-Fi 上找到電視、判斷是 2022 年款 Frame，用開源函式庫寫 Python 腳本從 Mac 直接控制 Art Mode，先上傳一張「hello from Claude」測試圖，再挑 10 幅公有領域的冬季畫作（含莫內〈喜鵲〉、卡耶博特的雪中巴黎屋頂），裁成 4K 滿版上傳到電視本機相簿，並設成每天換一幅，Mac 關機也照常輪播。誠實保留：只有作者的敘述與測試圖照片，沒有公開腳本；用的是第三方開源函式庫。",
+  author:"@nicbstme (Nicolas Bustamante)",
+  likes:1301,
+  url:"https://x.com/nicbstme/status/2131120190859714771",
+  ptype:"原文",
+  prompt:`hey, can you figure out how to put some art on my TV without me renewing this thing?`
+},
+{
+  cat:"遊戲",
+  title:"Rat with a Gun：3 小時用 Three.js＋Opus 5.5 做出拿槍老鼠的波次射擊遊戲，已上架 CrazyGames",
+  desc:"作者 3 小時內用 Three.js 和 Opus 5.5 做出第三人稱射擊遊戲：玩家是拿槍的老鼠，在後院草地上對抗一波波粉紅與紫色的怪物（畫面顯示 Wave 7/20、彈藥與血條），已通過 CrazyGames 的 7 天測試並正式上架。宣傳影片也是 Claude 剪的，作者強調沒用任何 skill 或外掛。誠實保留：沒有公開 prompt 與原始碼；3 小時是作者自述。",
+  author:"@Remi_joel_ (RemiDev)",
+  likes:601,
+  url:"https://x.com/Remi_joel_/status/2130920106368831511",
+  ptype:"重建",
+  prompt:`用 Three.js 做一款瀏覽器第三人稱波次射擊遊戲「Rat with a Gun」：
+1. 主角是一隻拿槍的卡通老鼠，場景是卡通風的後院草地（木柵欄、房子、垃圾桶、花園小矮人、蘑菇），草地要有大量隨風擺動的草。
+2. 操作：WASD 移動、滑鼠瞄準射擊、換彈、閃避翻滾。
+3. 敵人分波次出現（共 20 波），有粉紅色會衝撞的小怪與紫色較大的鳥型敵人，後期波次加速、加量並出現精英怪。
+4. UI：左上血條與經驗條、上方顯示 Wave X/20、右下彈藥數與武器圖示；擊中時有數字與閃光回饋。
+5. 武器可在波次之間升級或更換。最後幫我剪一支 30 秒的宣傳影片。`
 }
 ];
 
