@@ -72,21 +72,22 @@
   <header>
     <h1>🧪 AI 模型案例庫</h1>
     <div class="updated" id="updated"></div>
-    <p>從 X 整理的 AI 模型實測案例——看別人做了什麼，複製 prompt 自己重現。目前分成 TypeSafe Jev、Claude Opus 5.5、GPT-6 Astra 與 Claude Fable 5 四個分頁。</p>
+    <p>從 X 整理的 AI 模型實測案例——看別人做了什麼，複製 prompt 自己重現。目前追蹤 Claude Opus 5.6、GPT-6.3 Astra、Claude Fable 5.2 與 Meta Muse 四個模型；TypeSafe Jev 分頁已停止更新，保留既有案例。舊版本（Opus 5.5、GPT-6 Astra、Fable 5／5.1）的卡片留在各自的分頁裡。</p>
     <div class="stats" id="stats"></div>
     <div class="legend"><span class="badge b-orig">原文 prompt</span> 推文或原文章直接給出的指令　<span class="badge b-recon">重建 prompt</span> 根據案例描述補寫的可執行版本，效果可能與原案例有落差</div>
   </header>
 
   <div class="tabs">
-    <span class="tab on" data-t="jev">⚡ TypeSafe Jev 案例</span>
-    <span class="tab" data-t="opus">🎨 Claude Opus 5.5 案例</span>
-    <span class="tab" data-t="astra">🛰️ GPT-6 Astra 案例</span>
-    <span class="tab" data-t="cases">📚 Fable 5 案例</span>
+    <span class="tab on" data-t="opus">🎨 Claude Opus 5.6 案例</span>
+    <span class="tab" data-t="astra">🛰️ GPT-6.3 Astra 案例</span>
+    <span class="tab" data-t="cases">📚 Fable 5.2 案例</span>
+    <span class="tab" data-t="muse">🎭 Meta Muse 案例</span>
+    <span class="tab" data-t="jev">⚡ TypeSafe Jev（已停更）</span>
     <span class="tab" data-t="guide">🎓 Fable 5 官方 Prompting 指南（新手版）</span>
   </div>
 
-  <div id="tab-jev">
-  <div class="anote">TypeSafe AI 的 <b>Jev</b>（2026-09-15 發布）不是聊天模型，是「決策模型」：不生成文字，只回答 Choice（選一個）、Score（打等級）、Noul（是非機率）三種題型並附機率；延遲 70 到 500 毫秒，每百萬輸入 token 0.042 美元、輸出免費。因為它不是「一句 prompt 出成品」的玩法，多數卡片的 prompt 是<b>重建版</b>：給 coding agent 的建置指令，含題目設計與信心值門檻，先裝官方 skill（npx skills add typesafe-ai/skills --skill typesafe-ai）再貼。這個分頁收的是發布首週的實作案例，首批收錄門檻 <b>100 讚</b>。</div>
+  <div id="tab-jev" style="display:none">
+  <div class="anote"><b>本分頁自 2026-12-16 起停止更新</b>，保留既有案例。TypeSafe AI 的 <b>Jev</b>（2026-09-15 發布）不是聊天模型，是「決策模型」：不生成文字，只回答 Choice（選一個）、Score（打等級）、Noul（是非機率）三種題型並附機率；延遲 70 到 500 毫秒，每百萬輸入 token 0.042 美元、輸出免費。因為它不是「一句 prompt 出成品」的玩法，多數卡片的 prompt 是<b>重建版</b>：給 coding agent 的建置指令，含題目設計與信心值門檻，先裝官方 skill（npx skills add typesafe-ai/skills --skill typesafe-ai）再貼。這個分頁收的是發布首週的實作案例，首批收錄門檻 <b>100 讚</b>。</div>
   <div class="bar" id="jcats"></div>
   <div class="bar">
     <span class="chip on" data-p="all">全部 prompt</span>
@@ -99,8 +100,8 @@
   <div class="empty" id="jempty">沒有符合的案例</div>
   </div>
 
-  <div id="tab-opus" style="display:none">
-  <div class="anote">Anthropic 的 <b>Claude Opus 5.5</b>（2026-09-22 發布）實測案例。發布第一週案例量爆發（96 小時內超過 600 則 150 讚以上），這個分頁的收錄門檻是 <b>500 讚</b>，並跳過大量「同 prompt 模型互比」的貼文。同為 Claude 家族的 Fable 5／5.1 案例在「Fable 5 案例」分頁。</div>
+  <div id="tab-opus">
+  <div class="anote">2026-12-16 起本分頁改收 <b>Claude Opus 5.6</b> 的新案例；下面較早的卡片多為 Opus 5.5。Anthropic 的 <b>Claude Opus 5.5</b>（2026-09-22 發布）實測案例。發布第一週案例量爆發（96 小時內超過 600 則 150 讚以上），這個分頁的收錄門檻是 <b>500 讚</b>，並跳過大量「同 prompt 模型互比」的貼文。同為 Claude 家族的 Fable 案例在「Fable 5.2 案例」分頁。</div>
   <div class="bar" id="ocats"></div>
   <div class="bar">
     <span class="chip on" data-p="all">全部 prompt</span>
@@ -114,6 +115,7 @@
   </div>
 
   <div id="tab-cases" style="display:none">
+  <div class="anote">2026-12-16 起本分頁只收 <b>Claude Fable 5.2</b> 的新案例；較早的卡片為 Fable 5／5.1。收錄門檻 150 讚。</div>
   <div class="bar" id="cats"></div>
   <div class="bar">
     <span class="chip on" data-p="all">全部 prompt</span>
@@ -128,7 +130,7 @@
   </div>
 
   <div id="tab-astra" style="display:none">
-  <div class="anote">GPT-6 Astra（OpenAI，2026 年 9 月初發布）的實測案例。因為模型剛上線、案例生態還很年輕，這個分頁的收錄門檻是 <b>40 讚</b>（Fable 5 分頁為 150 讚），數量會少一些，之後隨生態成熟再拉高。</div>
+  <div class="anote">2026-12-16 起本分頁只收 <b>GPT-6.3 Astra</b> 的新案例，門檻已調為 150 讚；以下為原始說明（舊卡片多為 GPT-6／6.2 Astra）：GPT-6 Astra（OpenAI，2026 年 9 月初發布）的實測案例。因為模型剛上線、案例生態還很年輕，這個分頁的收錄門檻是 <b>40 讚</b>（Fable 5 分頁為 150 讚），數量會少一些，之後隨生態成熟再拉高。</div>
   <div class="bar" id="acats"></div>
   <div class="bar">
     <span class="chip on" data-p="all">全部 prompt</span>
@@ -139,6 +141,20 @@
   <div class="substats" id="stats-astra"></div>
   <div class="grid" id="agrid"></div>
   <div class="empty" id="aempty">沒有符合的案例</div>
+  </div>
+
+  <div id="tab-muse" style="display:none">
+  <div class="anote">Meta 的 <b>Muse</b> 系列實測案例（2026-12-16 開始收錄），收錄門檻 150 讚。分頁剛建立，案例會由每日排程陸續加入。</div>
+  <div class="bar" id="mcats"></div>
+  <div class="bar">
+    <span class="chip on" data-p="all">全部 prompt</span>
+    <span class="chip" data-p="原文">只看原文 prompt</span>
+    <span class="chip" data-p="重建">只看重建 prompt</span>
+    <input id="mq" type="search" placeholder="搜尋案例、作者、關鍵字…">
+  </div>
+  <div class="substats" id="stats-muse"></div>
+  <div class="grid" id="mgrid"></div>
+  <div class="empty" id="mempty">沒有符合的案例</div>
   </div>
 
   <div id="tab-guide" style="display:none">
@@ -9969,6 +9985,10 @@ Ask me the four questions. Then show me the script and three titles, the cast an
 ];
 
 
+
+// ====== Meta Muse 案例（2026-12-16 建分頁）======
+const MUSE_CASES = [
+];
 // ====== 資料區結束 ======
 
 const CAT_COLOR = {"遊戲":"#7a4a9e","模擬視覺化":"#1f5a64","文件簡報":"#33558c","創意藝術":"#b9504f","工程研究":"#2d6647"};
@@ -9997,6 +10017,9 @@ function makePanel(data, ids){
       (cat==='all'||x.cat===cat) && (pt==='all'||x.ptype===pt) &&
       (!q || (x.title+x.desc+x.author+x.prompt).toLowerCase().includes(q)));
     list.sort((a,b)=>caseTime(b)-caseTime(a)); // 時間最近的排前面
+    // 防注入：卡片文字來自 X 推文，一律跳脫後才放進 HTML；連結只接受 https://
+    const esc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const safeUrl = u => /^https:\/\//.test(u) ? esc(u) : '#';
     gridEl.innerHTML = list.map((x,i)=>{
       const tid = (x.url.match(/status\/(\d+)/)||[])[1];
       const img = x.img || (tid ? MEDIA_DIR+tid+'.jpg' : null);
@@ -10011,11 +10034,11 @@ function makePanel(data, ids){
       ${img?`<img class="shot" src="${img}" loading="lazy" alt="" onerror="this.remove()">`:''}
       <div class="body">
         <div class="cat" style="color:${CAT_COLOR[x.cat]}">${x.cat}<span class="badge ${x.ptype==='原文'?'b-orig':'b-recon'}">${x.ptype} prompt</span></div>
-        <h3>${x.title}</h3>
-        <div class="desc">${x.desc}</div>
-        <div class="meta">${dateStr?'📅 '+dateStr+' · ':''}${x.author} · ❤️ ${x.likes.toLocaleString()} · <a href="${x.url}" target="_blank">原推 ↗</a></div>
+        <h3>${esc(x.title)}</h3>
+        <div class="desc">${esc(x.desc)}</div>
+        <div class="meta">${dateStr?'📅 '+dateStr+' · ':''}${esc(x.author)} · ❤️ ${Number(x.likes).toLocaleString()} · <a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">原推 ↗</a></div>
         <span class="ptoggle">▸ 看 prompt</span>
-        <div class="prompt">${x.prompt.replace(/</g,'&lt;')}</div>
+        <div class="prompt">${esc(x.prompt)}</div>
         <button class="copy">📋 複製 prompt</button>
       </div>
     </div>`;}).join('');
@@ -10064,12 +10087,13 @@ const panelF5    = makePanel(CASES,       {panel:'tab-cases', cats:'cats',  grid
 const panelAstra = makePanel(ASTRA_CASES, {panel:'tab-astra', cats:'acats', grid:'agrid', empty:'aempty', stats:'stats-astra', q:'aq'});
 const panelJev   = makePanel(JEV_CASES,   {panel:'tab-jev',   cats:'jcats', grid:'jgrid', empty:'jempty', stats:'stats-jev',   q:'jq'});
 const panelOpus  = makePanel(OPUS_CASES,  {panel:'tab-opus',  cats:'ocats', grid:'ogrid', empty:'oempty', stats:'stats-opus',  q:'oq'});
+const panelMuse  = makePanel(MUSE_CASES,  {panel:'tab-muse',  cats:'mcats', grid:'mgrid', empty:'mempty', stats:'stats-muse',  q:'mq'});
 
 document.getElementById('stats').textContent =
-  `TypeSafe Jev ${JEV_CASES.length} 個案例 · Claude Opus 5.5 ${OPUS_CASES.length} 個案例 · GPT-6 Astra ${ASTRA_CASES.length} 個案例 · Claude Fable 5 ${CASES.length} 個案例`;
+  `Claude Opus ${OPUS_CASES.length} 個案例 · GPT-6 Astra ${ASTRA_CASES.length} 個案例 · Claude Fable ${CASES.length} 個案例 · Meta Muse ${MUSE_CASES.length} 個案例 · TypeSafe Jev（停更）${JEV_CASES.length} 個案例`;
 
 // ====== 頁籤切換 ======
-const TABS = ['jev','opus','astra','cases','guide'];
+const TABS = ['opus','astra','cases','muse','jev','guide'];
 function showTab(t){
   TABS.forEach(name=>document.getElementById('tab-'+name).style.display = (name===t?'':'none'));
   document.querySelectorAll('.tabs .tab').forEach(el=>el.classList.toggle('on', el.dataset.t===t));

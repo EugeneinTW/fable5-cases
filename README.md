@@ -1,12 +1,12 @@
 # AI 模型案例庫
 
-AI 模型的社群實測案例合集——看別人做了什麼，複製 prompt 自己重現。目前有三個分頁：**TypeSafe Jev**、**GPT-6 Astra**、**Claude Fable 5**（repo 名沿用最早的 Fable 5 案例庫，沒有改）。
+AI 模型的社群實測案例合集——看別人做了什麼，複製 prompt 自己重現。目前追蹤 **Claude Opus 5.6**、**GPT-6.3 Astra**、**Claude Fable 5.2**、**Meta Muse** 四個模型，另保留已停更的 **TypeSafe Jev** 分頁（repo 名沿用最早的 Fable 5 案例庫，沒有改）。
 
 🔗 **線上瀏覽**: https://eugeneintw.github.io/fable5-cases/
 
 ## 特色
 
-- 三個模型分頁、共 210 個案例（Jev 35、Astra 84、Fable 5 91），五大分類：遊戲、模擬視覺化、文件簡報、創意藝術、工程研究
+- 五個模型分頁（2026-12-16：Opus 249、Astra 148、Fable 176、Muse 0、Jev 135），五大分類：遊戲、模擬視覺化、文件簡報、創意藝術、工程研究
 - 每張卡片附案例畫面、原推連結、可一鍵複製的 prompt
 - Prompt 標籤誠實標注：**原文**（推文直接引用）vs **重建**（依描述補寫的可執行版）
 - Jev 分頁的 prompt 多為重建版的「給 coding agent 的建置指令」，含 Choice／Score／Noul 題目設計與信心值門檻
@@ -14,7 +14,7 @@ AI 模型的社群實測案例合集——看別人做了什麼，複製 prompt 
 
 ## 結構
 
-- `index.html` — 案例庫本體（資料在檔案開頭的三個陣列：`JEV_CASES`、`ASTRA_CASES`、`CASES`，格式相同）
+- `index.html` — 案例庫本體（資料在檔案開頭的五個陣列：`CASES`、`ASTRA_CASES`、`JEV_CASES`、`OPUS_CASES`、`MUSE_CASES`，格式相同）
 - `media/` — 案例畫面（推文截圖/影片縮圖，檔名為推文 ID，卡片自動對應）
 - `HANDOFF.md` — 維護手冊：收錄標準、三層去重、卡片格式、驗證與部署步驟、踩過的坑
 
